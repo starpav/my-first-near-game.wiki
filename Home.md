@@ -22,4 +22,4 @@ In the second part, we will set up NEAR SDK in Godot Engine and figure out how t
 
 ## Let's get started!
 1. [Part 1.](https://github.com/starpav/my-first-near-game/wiki/Part-1.-Smart-contract-example.) Smart contract example.
-2. Part 2. Game is alive.
+2. [Part 2.](https://github.com/starpav/my-first-near-game/wiki/Part-2.-Game-is-alive.) Game is alive.
