@@ -1,7 +1,5 @@
 ## Features
-- User login/logout through the [NEAR web wallet](https://wallet.near.org/).
-- Calling view methods on smart contracts.
-- Calling change methods on smart contracts.
+Example implementation of a Fungible Token contract which uses near-contract-standards and simulation tests. This is a contract-only example.
 
 ## Getting Started
 Since we are creating a P2E game, we need to create our own token.
