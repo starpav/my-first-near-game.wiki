@@ -1,0 +1,25 @@
+**##Let's go doing game!**
+
+Download this demo project https://godotengine.org/asset-library/asset/120
+Clone or download this repository - https://github.com/svntax/godot-near-sdk
+Download the C# Mono version of Godot 3.4. Copy the `addons/godot-near-sdk` directory into platformer project's `addons` directory.
+
+Add `Near.gd` and `CryptoProxy.gd` as singletons through Godot's AutoLoad, and make sure that your `.csproj` file has the following elements in `<PropertyGroup>` and `<ItemGroup>`:
+```xml
+<PropertyGroup>
+  <TargetFramework>net472</TargetFramework>
+  <LangVersion>latest</LangVersion>
+  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+</PropertyGroup>
+```
+```xml
+<ItemGroup>
+  <PackageReference Include="Rebex.Elliptic.Ed25519" Version="1.2.1" />
+  <PackageReference Include="SimpleBase" Version="2.1.0" />
+</ItemGroup>
+```
+
+Edit platformer project. Duplicate PauseMenu.tscn twice. Edit new scenes (StartMenu and GameOverMenu).
+StartMenu -> rename 
+
+
