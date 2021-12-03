@@ -18,7 +18,11 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 rustup target add wasm32-unknown-unknown
 ```
 Download or clone this repository https://github.com/near-examples/FT
-Open `/FT/ft/src/lib.rs` and add new function (copy and past on 78 line):
+
+Now we needed add a new function in our contract so that the player in the future can collect coins in the game and earn money.
+I found this example more useful for this task - https://github.com/near-examples/ft-tutorial/tree/main/ft-contract
+
+Open `/FT/ft/src/lib.rs` and past this code on 78 line:
 
 ```
     #[payable]
@@ -61,20 +65,32 @@ Open `/FT/ft/src/lib.rs` and add new function (copy and past on 78 line):
         }
     }
 ```
-Save and run `./build.sh`
+Save and run command in terminal:
+
+    ./build.sh`
+
 After compiling you can deploy this contract:
+
+1. Log in your Near testnet account:
 
     near login
     
+2. Create sub-account where we will deploy your smart contract in future:
+ 
     near create-account firstapp.YOUR_ACCOUNT_NAME.testnet --masterAccount YOUR_ACCOUNT_NAME.testnet --initialBalance 10
+
+3. For convenience, we define the variables: 
     
     CONTRACT_NAME=firstapp.YOUR_ACCOUNT_NAME.testnet
     
     ID=YOUR_ACCOUNT_NAME.testnet
+
+4.Now we are ready to deploy our smart contract on the blockchain:
     
     near deploy --wasmFile res/fungible_token.wasm --accountId $CONTRACT_NAME
     
  Congratulation you done first stage!
+
  Now we must initialization our smart contract before usage. 
  You can read more about metadata at 'nomicon.io'. Modify the parameters and create a token: 
  
