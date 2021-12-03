@@ -93,3 +93,4 @@ and we can check balance:
     near view $ID ft_balance_of '{"account_id": "'$ID'"}'
     
 Ok, it is all with smart contract. 
+[Back to main page](https://github.com/starpav/my-first-near-game/wiki)
