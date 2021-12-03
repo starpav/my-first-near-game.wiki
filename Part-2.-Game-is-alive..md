@@ -25,7 +25,7 @@ Add `Near.gd` and `CryptoProxy.gd` as singletons through Godot's AutoLoad, and m
 </ItemGroup>
 ```
 
-Edit platformer project. Duplicate PauseMenu.tscn twice. Edit new scenes (StartMenu and GameOverMenu).
-StartMenu -> rename 
+Edit platformer project. 
+to be continued....
 
 
