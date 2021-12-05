@@ -9,6 +9,7 @@
 Download this demo project https://godotengine.org/asset-library/asset/120
 Clone or download this repository - https://github.com/svntax/godot-near-sdk
 Download the C# Mono version of Godot 3.4. Copy the `addons/godot-near-sdk` directory into platformer project's `addons` directory.
+Download templates https://downloads.tuxfamily.org/godotengine/3.4/mono/Godot_v3.4-stable_mono_export_templates.tpz and 
 
 Add `Near.gd` and `CryptoProxy.gd` as singletons through Godot's AutoLoad, and make sure that your `.csproj` file has the following elements in `<PropertyGroup>` and `<ItemGroup>`:
 ```xml
