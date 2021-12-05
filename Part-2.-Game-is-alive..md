@@ -26,6 +26,6 @@ Add `Near.gd` and `CryptoProxy.gd` as singletons through Godot's AutoLoad, and m
 ```
 
 Edit platformer project. 
-to be continued....
+
 
 
