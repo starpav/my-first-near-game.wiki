@@ -17,7 +17,7 @@ Download templates https://downloads.tuxfamily.org/godotengine/3.4/mono/Godot_v3
 
 Now when we start new project add `Near.gd` and `CryptoProxy.gd` as singletons through Godot's AutoLoad
 ![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-03%2001-08-41.png)
-Add new scenes "StartMenu" and "GameOverMenu"
+Add new scenes "StartMenu" and "GameOverMenu" (best way duplicate "PauseMenu.tscn")
 ![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-05%2021-19-55.png)
 ![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-05%2021-23-49.png)
 Rename your project like this
