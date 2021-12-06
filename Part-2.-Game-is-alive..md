@@ -21,7 +21,7 @@ Add new scenes "StartMenu" and "GameOverMenu"
 ![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-05%2021-19-55.png)
 ![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-05%2021-23-49.png)
 Rename your project like this
-https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-06%2020-18-05.png
+![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-06%2020-18-05.png)
 Close project with save changes.
 Go to the project's folder, rename 2 files `.csproj` and `.sln`
 ![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-06%2020-18-47.png)
@@ -42,8 +42,9 @@ Make sure that your `.csproj` file has the following elements in `<PropertyGroup
 Open `.sln` file and edit the line that has the old project name
 ![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-06%2020-19-16.png)
 
-Open your project again.
-If you have not this files add a new C# script and delete them after (read more here https://docs.godotengine.org/en/stable/getting_started/scripting/c_sharp/c_sharp_basics.html#project-setup-and-workflow)
+Open your project again and rebuild it.
+
+> If you have not this files add a new C# script and delete them after (read more here https://docs.godotengine.org/en/stable/getting_started/scripting/c_sharp/c_sharp_basics.html#project-setup-and-workflow)
 
 
 If you don't know how or if you have not enough time download base https://github.com/starpav/my-first-near-game/tree/base
