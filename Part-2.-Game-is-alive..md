@@ -4,7 +4,9 @@
 - Calling change methods on smart contracts.
 
 
-##**Let's go doing game!**
+***
+
+**Let's go doing game!**
 
 Download this demo project https://godotengine.org/asset-library/asset/120
 Clone or download this repository - https://github.com/svntax/godot-near-sdk
