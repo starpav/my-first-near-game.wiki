@@ -26,7 +26,9 @@ Add `Near.gd` and `CryptoProxy.gd` as singletons through Godot's AutoLoad, and m
 </ItemGroup>
 ```
 
-Edit platformer project. 
+Edit platformer project if you know how worked Godot Engine. If you not know or if you have not enough time download base https://github.com/starpav/my-first-near-game/tree/base
+
+
 
 
 
