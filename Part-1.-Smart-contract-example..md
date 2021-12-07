@@ -64,7 +64,7 @@ Open `/FT/ft/src/lib.rs` and past this code on 78 line:
     }
 ```
 
-And add "buy_tokens" and "send_tokens" from here
+And add "buy_tokens" and "send_tokens" (I use this example - https://github.com/monocrowd/near-ft-transfer/blob/main/contract/src/)
 that our players can buy first coin and can pay for starting a game.
 31 line
 ```
