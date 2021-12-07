@@ -74,8 +74,11 @@ After compiling you can deploy this contract:
     near login
     
 2. Create sub-account where we will deploy your smart contract in future:
+> because only one smart contract can deployed on account and you can delete sub-account while testing a game
  
     near create-account firstapp.YOUR_ACCOUNT_NAME.testnet --masterAccount YOUR_ACCOUNT_NAME.testnet --initialBalance 10
+
+> Btw also you can use `dev-deploy` (read more https://docs.near.org/docs/tools/near-cli#near-dev-deploy)
 
 3. For convenience, we define the variables: 
     
@@ -108,7 +111,6 @@ and we can check balance:
     
 Ok, it is all with smart contract. 
 
-> Btw also you can use `dev-deploy` (read more https://docs.near.org/docs/tools/near-cli#near-dev-deploy)
 
 ***
 
