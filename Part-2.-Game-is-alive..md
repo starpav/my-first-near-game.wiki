@@ -45,11 +45,14 @@ Open `.sln` file and edit the line that has the old project name
 Open your project again and rebuild it.
 
 > If you have not this files add a new C# script and delete them after (read more here https://docs.godotengine.org/en/stable/getting_started/scripting/c_sharp/c_sharp_basics.html#project-setup-and-workflow)
+![](https://github.com/starpav/my-first-near-game/blob/base/screenshots/Screenshot%20from%202021-12-06%2020-19-45.png)
 
 
 If you don't know how or if you have not enough time download base https://github.com/starpav/my-first-near-game/tree/base
 
+## Get started!
 
+Now we have a finished project. Let's connect to our smart contract.
 
 
 
