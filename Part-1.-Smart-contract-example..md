@@ -65,7 +65,7 @@ Open `/FT/ft/src/lib.rs` and past this code on 78 line:
 ```
 Save and run command in terminal:
 
-    ./build.sh`
+    ./build.sh
 
 After compiling you can deploy this contract:
 
