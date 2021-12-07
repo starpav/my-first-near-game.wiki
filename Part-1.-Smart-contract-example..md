@@ -83,7 +83,7 @@ After compiling you can deploy this contract:
     
     ID=YOUR_ACCOUNT_NAME.testnet
 
-4.Now we are ready to deploy our smart contract on the blockchain:
+4. Now we are ready to deploy our smart contract on the blockchain:
     
     near deploy --wasmFile res/fungible_token.wasm --accountId $CONTRACT_NAME
     
@@ -107,6 +107,8 @@ and we can check balance:
     near view $ID ft_balance_of '{"account_id": "'$ID'"}'
     
 Ok, it is all with smart contract. 
+
+> Btw also you can use `dev-deploy` (read more https://docs.near.org/docs/tools/near-cli#near-dev-deploy)
 
 ***
 
