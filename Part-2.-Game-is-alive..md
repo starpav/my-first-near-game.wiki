@@ -52,7 +52,7 @@ If you don't know how or if you have not enough time download start version the 
 
 ## Get started!
 
-Now we have a finished project. Let's connect to our smart contract.
+Now we have a finished offline game. Let's connect it to our smart contract.
 
 1. Add script to scene "StartMenu". We have to create a new WalletConnection, set up functions for the user_signed_in and user_signed_out signals, and make sure the login button and username label have the correct text set if the user is already logged in.
 ![](https://github.com/starpav/my-first-near-game/blob/finish/GProjects/platformer/screenshots/Screenshot%20from%202021-12-07%2021-29-45.png)
