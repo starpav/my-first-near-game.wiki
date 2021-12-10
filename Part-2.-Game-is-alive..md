@@ -210,6 +210,7 @@ Go to this folder. Open terminal and start http server
 python3 -m http.server
 ```
 Open in browser localhost:8000
+
 If you want download your game in github page. Create "new_repository"
 ```
 git init
