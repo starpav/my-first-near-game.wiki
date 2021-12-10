@@ -31,7 +31,7 @@ Open `/FT/ft/src/lib.rs` and past this code on 78 line:
     ) {
         //get initial storage usage
         assert!(
-            amount.0 <= 1000, 
+            amount.0 <= 50 , 
             "Cannot mint more than 1000 tokens"
         ); 
 
@@ -64,7 +64,7 @@ Open `/FT/ft/src/lib.rs` and past this code on 78 line:
     }
 ```
 
-And add "buy_tokens" and "send_tokens" (I use this example - https://github.com/monocrowd/near-ft-transfer/blob/main/contract/src/)
+After that add "buy_tokens" and "send_tokens" (I use this example - https://github.com/monocrowd/near-ft-transfer/blob/main/contract/src/)
 that our players can buy first coin and can pay for starting a game.
 31 line
 ```
@@ -87,7 +87,7 @@ that our players can buy first coin and can pay for starting a game.
         self.token.internal_transfer(
             &self.owner_id,
             account_id.as_ref(),
-            100 * u128::pow(10, 8),
+            20 * u128::pow(10, 8),
             None,
         );
     }
