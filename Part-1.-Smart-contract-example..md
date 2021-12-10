@@ -20,7 +20,7 @@ Download or clone this repository https://github.com/near-examples/FT
 Now we needed add a new function in our contract so that the player in the future can collect coins in the game and earn money.
 I found this example more useful for this task - https://github.com/near-examples/ft-tutorial/tree/main/ft-contract
 
-Open `/FT/ft/src/lib.rs` and past this code on 78 line:
+Open `/FT/ft/src/lib.rs` and copy this code:
 
 ```
     #[payable]
@@ -31,8 +31,8 @@ Open `/FT/ft/src/lib.rs` and past this code on 78 line:
     ) {
         //get initial storage usage
         assert!(
-            amount.0 <= 50 , 
-            "Cannot mint more than 1000 tokens"
+            amount.0 <= 50 * u128::pow(10, 8), 
+            "Cannot mint more than 50 tokens"
         ); 
 
         let initial_storage_usage = env::storage_usage();
@@ -64,22 +64,12 @@ Open `/FT/ft/src/lib.rs` and past this code on 78 line:
     }
 ```
 
-After that add "buy_tokens" and "send_tokens" (I use this example - https://github.com/monocrowd/near-ft-transfer/blob/main/contract/src/)
+After that copy "buy_tokens" and "send_tokens" (I use this example - https://github.com/monocrowd/near-ft-transfer/blob/main/contract/src/)
 that our players can buy first coin and can pay for starting a game.
-31 line
-```
-    owner_id: AccountId,
-```
 
-71 line
-```
-            owner_id: owner_id.clone().into(),
-```
-
-121 line
 ```
     #[payable]
-    pub fn buy_tokens(&mut self, account_id: ValidAccountId) {
+    pub fn buy(&mut self, account_id: ValidAccountId) {
         if self.token.accounts.get(account_id.as_ref()).is_none() {
             // NOTE: if account already register, it will refunding the all the deposit!! and proceed
             self.storage_deposit(Some(account_id.clone()), None);
@@ -93,7 +83,7 @@ that our players can buy first coin and can pay for starting a game.
     }
 
     #[payable]
-    pub fn send_tokens(&mut self, receiver_id: ValidAccountId, amount: U128) {
+    pub fn send(&mut self, receiver_id: ValidAccountId, amount: U128) {
         let sender = env::predecessor_account_id();
 
         // NOTE: if account already register, it will refunding the all the deposit!! and proceed
@@ -104,72 +94,9 @@ that our players can buy first coin and can pay for starting a game.
         //self.token.ft_transfer(receiver_id, amount, None)
     }
 ```
-Save and run command in terminal:
 
-    ./build.sh
-
-After compiling you can deploy this contract:
-
-1. Log in your Near testnet account:
-
-    near login
-    
-2. Create sub-account where we will deploy your smart contract in future:
-> because only one smart contract can deployed on account and you can delete sub-account while testing a game
- 
-    near create-account firstapp.YOUR_ACCOUNT_NAME.testnet --masterAccount YOUR_ACCOUNT_NAME.testnet --initialBalance 10
-
-> Btw also you can use `dev-deploy` (read more https://docs.near.org/docs/tools/near-cli#near-dev-deploy)
-
-3. For convenience, we define the variables: 
-    
-    CONTRACT_NAME=firstapp.YOUR_ACCOUNT_NAME.testnet
-    
-    ID=YOUR_ACCOUNT_NAME.testnet
-
-4. Now we are ready to deploy our smart contract on the blockchain:
-    
-    near deploy --wasmFile res/fungible_token.wasm --accountId $CONTRACT_NAME
-    
- Congratulation you done first stage!
-
- Now we must initialization our smart contract before usage. 
- You can read more about metadata at 'nomicon.io'. Modify the parameters and create a token: 
- 
-    near call $CONTRACT_NAME new '{"owner_id": "'$ID'", "total_supply": "1000000000000000", "metadata": { "spec": "ft-1.0.0", "name": "Coin", "symbol": "CNM", "decimals": 8 }}' --accountId $ID
-    
- Now every new account who want to use our smart contract must be registered (only once call `storage_deposit`):
- 
-    near call $CONTRACT_NAME storage_deposit '{}' --accountId ACCOUNT_ID.testnet --amount 0.00125
-    
-After that every new user can mint our token (we will need it in the future):
-
-    near call $CONTRACT_NAME ft_mint '{ "receiver_id": "$ID", "amount": "32" }' --accountId $ID --gas 300000000000000
-    
-and we can check balance:
-
-    near view $ID ft_balance_of '{"account_id": "'$ID'"}'
-    
-Ok, it is all with smart contract. 
-
+Full version of contract:
 ```
-/*!
-Fungible Token implementation with JSON serialization.
-NOTES:
-  - The maximum balance value is limited by U128 (2**128 - 1).
-  - JSON calls should pass U128 as a base-10 string. E.g. "100".
-  - The contract optimizes the inner trie structure by hashing account IDs. It will prevent some
-    abuse of deep tries. Shouldn't be an issue, once NEAR clients implement full hashing of keys.
-  - The contract tracks the change in storage before and after the call. If the storage increases,
-    the contract requires the caller of the contract to attach enough deposit to the function call
-    to cover the storage cost.
-    This is done to prevent a denial of service attack on the contract by taking all available storage.
-    If the storage decreases, the contract will issue a refund for the cost of the released storage.
-    The unused tokens from the attached deposit are also refunded, so it's safe to
-    attach more deposit than required.
-  - To prevent the deployed contract from being modified or deleted, it should not have any access
-    keys on its account.
-*/
 use near_contract_standards::fungible_token::metadata::{
     FungibleTokenMetadata, FungibleTokenMetadataProvider, FT_METADATA_SPEC,
 };
@@ -177,7 +104,7 @@ use near_contract_standards::fungible_token::FungibleToken;
 use near_sdk::borsh::{self, BorshDeserialize, BorshSerialize};
 use near_sdk::collections::LazyOption;
 use near_sdk::json_types::{ValidAccountId, U128};
-use near_sdk::{env, log, near_bindgen, AccountId, Balance, PanicOnDefault, Promise, PromiseOrValue};
+use near_sdk::{env, log, near_bindgen, AccountId, Balance, Promise, PanicOnDefault, PromiseOrValue};
 
 near_sdk::setup_alloc!();
 
@@ -228,8 +155,43 @@ impl Contract {
             metadata: LazyOption::new(b"m".to_vec(), Some(&metadata)),
         };
         this.token.internal_register_account(owner_id.as_ref());
-        this.token.internal_deposit(owner_id.as_ref(), total_supply.into());
+        this.token
+            .internal_deposit(owner_id.as_ref(), total_supply.into());
         this
+    }
+
+    fn on_account_closed(&mut self, account_id: AccountId, balance: Balance) {
+        log!("Closed @{} with {}", account_id, balance);
+    }
+
+    fn on_tokens_burned(&mut self, account_id: AccountId, amount: Balance) {
+        log!("Account @{} burned {}", account_id, amount);
+    }
+
+    #[payable]
+    pub fn buy(&mut self, account_id: ValidAccountId) {
+        if self.token.accounts.get(account_id.as_ref()).is_none() {
+            // NOTE: if account already register, it will refunding the all the deposit!! and proceed
+            self.storage_deposit(Some(account_id.clone()), None);
+        }
+        self.token.internal_transfer(
+            &self.owner_id,
+            account_id.as_ref(),
+            20 * u128::pow(10, 8),
+            None,
+        );
+    }
+
+    #[payable]
+    pub fn send(&mut self, receiver_id: ValidAccountId, amount: U128) {
+        let sender = env::predecessor_account_id();
+
+        // NOTE: if account already register, it will refunding the all the deposit!! and proceed
+        self.storage_deposit(Some(receiver_id.clone()), None);
+
+        self.token
+            .internal_transfer(&sender, receiver_id.as_ref(), amount.into(), None);
+        //self.token.ft_transfer(receiver_id, amount, None)
     }
 
     #[payable]
@@ -240,8 +202,8 @@ impl Contract {
     ) {
         //get initial storage usage
         assert!(
-            amount.0 <= 1000, 
-            "Cannot mint more than 1000 tokens"
+            amount.0 <= 4000000000, 
+            "Cannot mint more than 40 tokens"
         ); 
 
         let initial_storage_usage = env::storage_usage();
@@ -270,41 +232,6 @@ impl Contract {
         if refund > 1 {
             Promise::new(env::predecessor_account_id()).transfer(refund);
         }
-
-    }
-
-    #[payable]
-    pub fn buy_tokens(&mut self, account_id: ValidAccountId) {
-        if self.token.accounts.get(account_id.as_ref()).is_none() {
-            // NOTE: if account already register, it will refunding the all the deposit!! and proceed
-            self.storage_deposit(Some(account_id.clone()), None);
-        }
-        self.token.internal_transfer(
-            &self.owner_id,
-            account_id.as_ref(),
-            100 * u128::pow(10, 8),
-            None,
-        );
-    }
-
-    #[payable]
-    pub fn send_tokens(&mut self, receiver_id: ValidAccountId, amount: U128) {
-        let sender = env::predecessor_account_id();
-
-        // NOTE: if account already register, it will refunding the all the deposit!! and proceed
-        self.storage_deposit(Some(receiver_id.clone()), None);
-
-        self.token
-            .internal_transfer(&sender, receiver_id.as_ref(), amount.into(), None);
-        //self.token.ft_transfer(receiver_id, amount, None)
-    }
-
-    fn on_account_closed(&mut self, account_id: AccountId, balance: Balance) {
-        log!("Closed @{} with {}", account_id, balance);
-    }
-
-    fn on_tokens_burned(&mut self, account_id: AccountId, amount: Balance) {
-        log!("Account @{} burned {}", account_id, amount);
     }
 }
 
@@ -317,7 +244,57 @@ impl FungibleTokenMetadataProvider for Contract {
         self.metadata.get().unwrap()
     }
 }
+
 ```
+
+Save and run command in terminal:
+
+    ./build.sh
+
+After compiling you can deploy this contract:
+
+1. Log in your Near testnet account:
+
+    near login
+    
+2. Create sub-account where we will deploy your smart contract in future:
+> because only one smart contract can deployed on account and you can delete sub-account while testing a game
+ 
+    near create-account firstapp.YOUR_ACCOUNT_NAME.testnet --masterAccount YOUR_ACCOUNT_NAME.testnet --initialBalance 10
+
+> Btw also you can use `dev-deploy` (read more https://docs.near.org/docs/tools/near-cli#near-dev-deploy)
+
+3. For convenience, we define the variables: 
+    
+    CONTRACT_NAME=firstapp.YOUR_ACCOUNT_NAME.testnet
+    
+    ID=YOUR_ACCOUNT_NAME.testnet
+
+4. Now we are ready to deploy our smart contract on the blockchain:
+    
+    near deploy --wasmFile res/fungible_token.wasm --accountId $CONTRACT_NAME
+    
+ Congratulation you done first stage!
+
+ Now we must initialization our smart contract before usage. 
+ You can read more about metadata at 'nomicon.io'. Modify the parameters and create a token: 
+ 
+    near call $CONTRACT_NAME new '{"owner_id": "'$ID'", "total_supply": "1000000000000000", "metadata": { "spec": "ft-1.0.0", "name": "Coin", "symbol": "CNM", "decimals": 8 }}' --accountId $ID
+    
+ Now every new account who want to use our smart contract must be registered (only once call `storage_deposit`):
+ 
+    near call $CONTRACT_NAME storage_deposit '{}' --accountId ACCOUNT_ID.testnet --amount 0.00125
+    
+After that every new user can mint our token (we will need it in the future):
+
+    near call $CONTRACT_NAME ft_mint '{ "receiver_id": "$ID", "amount": "32" }' --accountId $ID --gas 300000000000000
+    
+and we can check balance:
+
+    near view $ID ft_balance_of '{"account_id": "'$ID'"}'
+    
+Ok, it is all with smart contract. 
+
 
 ***
 
